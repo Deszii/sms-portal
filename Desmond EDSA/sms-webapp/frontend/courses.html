@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D1B2A">
+  <title>Courses | SMS Portal</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="app-layout" data-page="courses" data-title="Courses" data-breadcrumb="Home / Courses">
+
+  <div id="shell-sidebar"></div>
+
+  <div class="app-container">
+    <div id="shell-topbar"></div>
+
+    <main class="main-content" id="mainContent">
+      <div class="page-header">
+        <div>
+          <h2 class="page-header__title">Courses</h2>
+          <p class="page-header__subtitle">Manage course offerings, capacity and student enrolments.</p>
+        </div>
+        <div class="page-header__actions">
+          <button id="addCourseBtn" class="btn btn--primary" type="button" aria-label="Add Course">
+            Add Course
+          </button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card__body">
+          <div class="table-wrap">
+            <table class="data-table" id="coursesTable">
+              <thead>
+                <tr>
+                  <th>Course Code</th>
+                  <th>Course Name</th>
+                  <th>Department</th>
+                  <th>Capacity/Enrolment</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- rows rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: var(--space-lg);">
+        <div class="card__body">
+          <div style="display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap;">
+            <button id="exportCsvBtn" class="btn btn--ghost btn--sm" type="button" aria-label="Export CSV">
+              Export CSV
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/courses.js"></script>
+
+  <!-- Enrolment Modal -->
+  <div id="enrolmentModal" class="modal-overlay" aria-hidden="true" role="dialog" tabindex="-1">
+    <div class="modal modal--lg">
+      <div class="modal__header">
+        <h3 class="modal__title">Enrol Student in Course</h3>
+        <button type="button" class="modal__close" aria-label="Close modal" onclick="closeEnrolmentModal()">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="enrolmentForm">
+          <div class="form-group">
+            <label class="form-label" for="enrolStudentSelect">Student</label>
+            <select class="form-control" id="enrolStudentSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enrolCourseSelect">Course</label>
+            <select class="form-control" id="enrolCourseSelect" required disabled></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enrolAcademicYear">Academic Year</label>
+            <input type="text" class="form-control" id="enrolAcademicYear" value="2024/2025" readonly>
+            <input type="hidden" id="enrolSemester" value="1">
+          </div>
+          <div class="form-group" style="grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+            <div>
+              <label class="form-label" for="enrolStatus">Student Status</label>
+              <select class="form-control" id="enrolStatus" readonly>
+                <option value="Active">Active</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="enrolCapacity">Course Capacity</label>
+              <select class="form-control" id="enrolCapacity" readonly></select>
+            </div>
+          </div>
+          <p class="form-hint" style="margin-top: var(--space-sm);">
+            Student must be Active and course must be available with capacity.
+          </p>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" onclick="closeEnrolmentModal()">Cancel</button>
+        <button type="submit" form="enrolmentForm" class="btn btn--primary" id="enrolSubmitBtn">Enrol Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Course Modal -->
+  <div id="addCourseModal" class="modal-overlay" aria-hidden="true" role="dialog" tabindex="-1">
+    <div class="modal modal--lg">
+      <div class="modal__header">
+        <h3 class="modal__title">Add New Course</h3>
+        <button type="button" class="modal__close" aria-label="Close modal" onclick="closeAddCourseModal()">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <form id="addCourseForm">
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="form-group">
+              <label class="form-label" for="addCourseCode">Course Code</label>
+              <input class="form-control" type="text" id="addCourseCode" name="CourseCode" placeholder="e.g. CSD624" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addCourseName">Course Name</label>
+              <input class="form-control" type="text" id="addCourseName" name="CourseName" placeholder="e.g. Advanced Database Management" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addDepartment">Department</label>
+              <select class="form-control" id="addDepartment" name="DepartmentID" required>
+                <option value="" disabled>Select department</option>
+                <!-- options populated by JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addLevel">Level</label>
+              <select class="form-control" id="addLevel" name="Level" required>
+                <option value="" disabled>Select level</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addSemester">Semester</label>
+              <select class="form-control" id="addSemester" name="Semester" required>
+                <option value="" disabled>Select semester</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="addMaxStudents">Max Students</label>
+              <input class="form-control" type="number" id="addMaxStudents" name="MaxStudents" min="1" value="50" required>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--ghost" onclick="closeAddCourseModal()">Cancel</button>
+        <button type="submit" form="addCourseForm" class="btn btn--primary" onclick="submitAddCourse()">Add Course</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

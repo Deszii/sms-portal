@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transcript | SMS Portal</title>
+  <meta name="theme-color" content="#0D1B2A">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="app-layout" data-page="transcript" data-title="Transcript" data-breadcrumb="Home / Transcript">
+  <div id="shell-sidebar"></div>
+
+  <div class="app-container">
+    <div id="shell-topbar"></div>
+
+    <main class="main-content" id="mainContent">
+      <div class="page-header">
+        <div>
+          <h2 class="page-header__title">Transcript</h2>
+          <p class="page-header__subtitle">Academic record and grades</p>
+        </div>
+        <div class="page-header__actions">
+          <button type="button" class="btn btn--ghost" id="printTranscriptBtn" aria-label="Print transcript">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5"/>
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+            Print
+          </button>
+          <button type="button" class="btn btn--primary" id="exportCSVBtn" aria-label="Export CSV">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line points="16 13 21 13 21 17 16 17"/>
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- STUDENT SELECTOR -->
+      <section class="card" aria-label="Student selector">
+        <div class="card__body" style="padding: 20px;">
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="form-group">
+              <label class="form-label" for="studentSelector">Select student</label>
+              <select class="form-control" id="studentSelector" aria-label="Student selector">
+                <option value="">-- Select a student --</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSCRIPT AREA -->
+      <section class="card" aria-label="Transcript" style="margin-top: 24px; display: none;" id="transcriptArea">
+        <div class="card__body" style="padding: 0;">
+          <div style="padding: 20px;">
+            <!-- Student header -->
+            <div style="margin-bottom: 24px;">
+              <div style="font-size: 1.25rem; font-weight: 700; color: var(--color-navy); margin-bottom: 8px;" id="studentName"></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; color: var(--color-gray-500); font-size: 0.875rem;" id="studentDetails">
+                <div><strong>Student Number:</strong> <span id="studentNum">—</span></div>
+                <div><strong>Programme Level:</strong> <span id="programmeLevel">—</span></div>
+                <div><strong>Department:</strong> <span id="department">—</span></div>
+                <div><strong>Enrolment Year:</strong> <span id="enrolmentYear">—</span></div>
+              </div>
+            </div>
+
+            <!-- Transcript table -->
+            <div style="overflow-x: auto;">
+              <table class="data-table" style="min-width: 600px;">
+                <thead>
+                  <tr>
+                    <th>Course Code</th>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Semester</th>
+                    <th>Grade</th>
+                    <th>Grade Point</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="transcriptTable">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- GPA -->
+            <div style="padding-top: 24px; border-top: 1px solid var(--color-gray-200);">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span>Cumulative GPA</span>
+                <span id="cumulativeGPA">—</span>
+              </div>
+              <div style="font-size: 0.875rem; color: var(--color-gray-500);">
+                GPA: <span id="gpaScale">—</span> / 4.0
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NO STUDENT MESSAGE -->
+      <section class="card" aria-label="No student selected" style="margin-top: 24px; display: none;" id="noStudentMsg">
+        <div class="card__body" style="padding: 48px 24px; text-align: center;">
+          <div style="font-size: 36px; line-height: 1; margin-bottom: 12px;" aria-hidden="true">📜</div>
+          <p style="margin: 0; font-size: 16px; font-weight: 600; color: #374151;">Select a student to view transcript</p>
+          <p style="margin: 6px 0 0; font-size: 13px; color: #6b7280;">Choose a student from the dropdown above</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/transcript.js"></script>
+</body>
+</html>

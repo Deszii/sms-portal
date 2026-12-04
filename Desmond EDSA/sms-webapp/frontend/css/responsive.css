@@ -1,0 +1,338 @@
+/* ==========================================================================
+   SMS Portal — responsive.css
+   Breakpoints: 1024px (collapsed rail) · 768px (overlay drawer) · 480px (stack)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1024px — collapse the sidebar to an icon rail, stack dense grids
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar__brand {
+    justify-content: center;
+    padding: 18px 8px;
+  }
+
+  .sidebar__brand-text {
+    display: none;
+  }
+
+  .sidebar__nav {
+    padding: var(--space-sm);
+  }
+
+  .sidebar__nav-label {
+    display: none;
+  }
+
+  .nav-link {
+    justify-content: center;
+    gap: 0;
+    padding: 11px 0;
+  }
+
+  .nav-link > span {
+    display: none;
+  }
+
+  .nav-link.active::before {
+    left: -8px;
+  }
+
+  .sidebar__footer {
+    padding: 12px 8px;
+  }
+
+  .sidebar__user-row {
+    justify-content: center;
+  }
+
+  .sidebar__user {
+    display: none;
+  }
+
+  .sidebar__logout {
+    padding: 9px 0;
+  }
+
+  .sidebar__logout span {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   768px — off-canvas drawer with backdrop and toggle button
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .app-layout {
+    display: block;
+    min-height: 100vh;
+  }
+
+  #shell-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+    transition: transform var(--transition-slow);
+    transform: translateX(-100%);
+  }
+
+  body.sidebar-open #shell-sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+
+  body.sidebar-open .sidebar-backdrop {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Restore full labels inside the drawer */
+  .sidebar__brand {
+    justify-content: flex-start;
+    padding: 20px 20px 18px;
+  }
+
+  .sidebar__brand-text {
+    display: flex;
+  }
+
+  .sidebar__nav {
+    padding: var(--space-sm) 12px var(--space-md);
+  }
+
+  .sidebar__nav-label {
+    display: block;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  .nav-link > span {
+    display: inline;
+  }
+
+  .nav-link.active::before {
+    left: 0;
+  }
+
+  .sidebar__footer {
+    padding: 14px 16px 16px;
+  }
+
+  .sidebar__user-row {
+    justify-content: flex-start;
+  }
+
+  .sidebar__user {
+    display: flex;
+  }
+
+  .sidebar__logout {
+    padding: 8px 10px;
+  }
+
+  .sidebar__logout span {
+    display: inline;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .topbar__toggle {
+    display: inline-flex;
+  }
+
+  .main-content {
+    padding: 20px 16px var(--space-xl);
+  }
+
+  .stats-grid {
+    gap: var(--space-md);
+  }
+
+  .modal {
+    max-width: 100%;
+  }
+
+  .login-page {
+    padding: var(--space-md);
+  }
+
+  .login-card {
+    padding: 32px 28px 0;
+  }
+
+  .login-footer {
+    margin-right: -28px;
+    margin-left: -28px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   480px — single column everything
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 1.375rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .stat-card {
+    padding: var(--space-md);
+  }
+
+  .stat-value {
+    font-size: 1.625rem;
+  }
+
+  .form-grid,
+  .form-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .topbar__title {
+    font-size: 0.9375rem;
+  }
+
+  .topbar__breadcrumb,
+  .badge--year {
+    display: none;
+  }
+
+  .topbar__avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.6875rem;
+  }
+
+  .main-content {
+    padding: 16px 12px var(--space-lg);
+  }
+
+  .card__header,
+  .card__body {
+    padding: var(--space-md);
+  }
+
+  .card__footer {
+    padding: 12px var(--space-md);
+  }
+
+  .data-table {
+    font-size: 0.875rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal__header,
+  .modal__body {
+    padding: var(--space-md);
+  }
+
+  .modal__footer {
+    padding: 12px var(--space-md);
+  }
+
+  .modal__footer .btn {
+    flex: 1 1 100%;
+  }
+
+  .toast-container {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  .empty-state {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .empty-state__icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.625rem;
+    border-radius: 16px;
+  }
+
+  .login-page {
+    padding: 12px;
+  }
+
+  .login-card {
+    padding: 26px 20px 0;
+    border-radius: var(--radius-md);
+  }
+
+  .login-brand__title {
+    font-size: 1.1875rem;
+  }
+
+  .login-footer {
+    margin-right: -20px;
+    margin-left: -20px;
+  }
+
+  .login-options {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

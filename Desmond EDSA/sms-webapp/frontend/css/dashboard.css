@@ -1,0 +1,511 @@
+/* ==========================================================================
+   SMS Portal — dashboard.css
+   Glassmorphism treatment for the dashboard only.
+   Every rule is scoped to body[data-page="dashboard"] so no other page
+   inherits these styles. dashboard.html links this file after components.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Aurora background
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] {
+  position: relative;
+  min-height: 100vh;
+  background-color: #F4F8FD;
+  background-image:
+    radial-gradient(1100px 640px at 6% -12%, rgba(0, 180, 216, 0.20), transparent 62%),
+    radial-gradient(900px 700px at 102% -4%, rgba(106, 27, 154, 0.14), transparent 58%),
+    radial-gradient(820px 620px at 88% 104%, rgba(244, 162, 97, 0.17), transparent 60%),
+    radial-gradient(900px 700px at -8% 92%, rgba(30, 95, 168, 0.14), transparent 62%),
+    linear-gradient(180deg, #F7FAFE 0%, #EEF4FB 48%, #F6FAFD 100%);
+  background-attachment: fixed;
+}
+
+/* Soft floating colour blobs behind the content */
+body[data-page="dashboard"]::before,
+body[data-page="dashboard"]::after {
+  position: fixed;
+  z-index: 0;
+  width: 440px;
+  height: 440px;
+  pointer-events: none;
+  content: "";
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+body[data-page="dashboard"]::before {
+  top: -150px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.42) 0%, rgba(0, 180, 216, 0) 68%);
+  animation: sms-dash-drift 19s ease-in-out infinite alternate;
+}
+
+body[data-page="dashboard"]::after {
+  bottom: -170px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(106, 27, 154, 0.30) 0%, rgba(244, 162, 97, 0.18) 45%, rgba(244, 162, 97, 0) 70%);
+  animation: sms-dash-drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes sms-dash-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-34px, 42px, 0) scale(1.08);
+  }
+}
+
+/* Keep the aurora behind the application shell */
+body[data-page="dashboard"] .app-container {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page="dashboard"] .main-content {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. Glass surfaces — cards, stats and hero
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] .card,
+body[data-page="dashboard"] .stat-card,
+body[data-page="dashboard"] .glass-card,
+body[data-page="dashboard"] .dashboard-hero {
+  position: relative;
+  isolation: isolate;
+  background-color: rgba(255, 255, 255, 0.55);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.40));
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 34px rgba(13, 27, 42, 0.09),
+    0 2px 8px rgba(13, 27, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+/* Subtle inner sheen */
+body[data-page="dashboard"] .card::before,
+body[data-page="dashboard"] .stat-card::before,
+body[data-page="dashboard"] .glass-card::before,
+body[data-page="dashboard"] .dashboard-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 44%);
+  border-radius: inherit;
+  opacity: 0.7;
+}
+
+body[data-page="dashboard"] .card:hover,
+body[data-page="dashboard"] .stat-card:hover,
+body[data-page="dashboard"] .glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 18px 46px rgba(13, 27, 42, 0.14),
+    0 4px 12px rgba(13, 27, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: translateY(-2px);
+}
+
+body[data-page="dashboard"] .stat-card {
+  padding: 22px;
+}
+
+body[data-page="dashboard"] .stat-icon {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 12px rgba(13, 27, 42, 0.05);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+body[data-page="dashboard"] .stat-value {
+  color: var(--color-navy);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+body[data-page="dashboard"] .stat-label {
+  color: rgba(26, 42, 58, 0.68);
+}
+
+body[data-page="dashboard"] .card__header {
+  border-bottom: 1px solid rgba(13, 27, 42, 0.08);
+}
+
+body[data-page="dashboard"] .card__title {
+  color: var(--color-navy);
+}
+
+body[data-page="dashboard"] .card__subtitle {
+  color: rgba(26, 42, 58, 0.62);
+}
+
+body[data-page="dashboard"] .card__footer {
+  background: rgba(255, 255, 255, 0.28);
+  border-top: 1px solid rgba(13, 27, 42, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   3. Dashboard hero panel
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] .dashboard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: 28px 32px;
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+body[data-page="dashboard"] .dashboard-hero::after {
+  position: absolute;
+  top: -140px;
+  right: -70px;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.4) 0%, rgba(106, 27, 154, 0.18) 46%, rgba(106, 27, 154, 0) 72%);
+  border-radius: 50%;
+  filter: blur(10px);
+}
+
+body[data-page="dashboard"] .dashboard-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page="dashboard"] .dashboard-hero h1,
+body[data-page="dashboard"] .dashboard-hero h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+body[data-page="dashboard"] .dashboard-hero p {
+  max-width: 62ch;
+  font-size: var(--font-sm);
+  line-height: 1.6;
+  color: rgba(26, 42, 58, 0.68);
+}
+
+body[data-page="dashboard"] .dashboard-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. Glass topbar
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] .topbar {
+  background: rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: 0 6px 24px rgba(13, 27, 42, 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+body[data-page="dashboard"] .topbar__title {
+  color: var(--color-navy);
+}
+
+body[data-page="dashboard"] .topbar__breadcrumb {
+  color: rgba(26, 42, 58, 0.6);
+}
+
+body[data-page="dashboard"] .topbar .badge--year {
+  color: var(--color-dark-blue);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+body[data-page="dashboard"] .topbar__toggle {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(13, 27, 42, 0.12);
+}
+
+body[data-page="dashboard"] .topbar__toggle:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   5. Charts and dashboard grids
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] .stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body[data-page="dashboard"] .chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  min-height: 220px;
+  background: transparent;
+}
+
+body[data-page="dashboard"] .chart-wrap canvas,
+body[data-page="dashboard"] .charts-grid canvas {
+  max-width: 100%;
+  background: transparent;
+}
+
+body[data-page="dashboard"] .charts-grid .card__body {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tables inside glass cards
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] .table-wrap {
+  max-height: 460px;
+  overflow-x: auto;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+body[data-page="dashboard"] .data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: #EAF3FB;
+  background: rgba(13, 27, 42, 0.88);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+body[data-page="dashboard"] .data-table th:first-child {
+  border-top-left-radius: 13px;
+}
+
+body[data-page="dashboard"] .data-table th:last-child {
+  border-top-right-radius: 13px;
+}
+
+body[data-page="dashboard"] .data-table td {
+  color: var(--color-gray-800);
+  border-bottom: 1px solid rgba(13, 27, 42, 0.08);
+}
+
+body[data-page="dashboard"] .data-table tbody tr {
+  background: rgba(255, 255, 255, 0.2);
+  transition: background-color 0.18s ease;
+}
+
+body[data-page="dashboard"] .data-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+body[data-page="dashboard"] .data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+body[data-page="dashboard"] .data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Badges, buttons and forms on glass
+   -------------------------------------------------------------------------- */
+body[data-page="dashboard"] .badge {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+body[data-page="dashboard"] .btn--ghost {
+  color: var(--color-navy);
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(13, 27, 42, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+body[data-page="dashboard"] .btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(13, 27, 42, 0.22);
+}
+
+body[data-page="dashboard"] .form-control {
+  color: var(--color-gray-800);
+  background-color: rgba(255, 255, 255, 0.66);
+  border-color: rgba(13, 27, 42, 0.14);
+}
+
+body[data-page="dashboard"] .form-control:hover:not(:disabled):not(:focus) {
+  border-color: rgba(13, 27, 42, 0.26);
+}
+
+body[data-page="dashboard"] .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 3px rgba(30, 95, 168, 0.15);
+}
+
+body[data-page="dashboard"] select.form-control option {
+  color: var(--color-gray-800);
+  background: var(--color-white);
+}
+
+body[data-page="dashboard"] .empty-state__icon {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+body[data-page="dashboard"] .skeleton-loader {
+  background: linear-gradient(
+    90deg,
+    rgba(208, 220, 232, 0.55) 25%,
+    rgba(255, 255, 255, 0.8) 37%,
+    rgba(208, 220, 232, 0.55) 63%
+  );
+  background-size: 400% 100%;
+}
+
+/* Keep the navy sidebar, with just a subtle edge treatment */
+body[data-page="dashboard"] .sidebar {
+  background:
+    radial-gradient(240px 320px at 100% 0%, rgba(0, 180, 216, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--color-navy) 0%, #091420 100%);
+  box-shadow: 8px 0 32px rgba(13, 27, 42, 0.14);
+}
+
+body[data-page="dashboard"] .sidebar__brand-icon {
+  box-shadow: 0 8px 20px rgba(0, 180, 216, 0.34);
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive layout
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  body[data-page="dashboard"] .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="dashboard"] .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="dashboard"] .chart-wrap {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-page="dashboard"] .dashboard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: 22px;
+    border-radius: 20px;
+  }
+
+  body[data-page="dashboard"] .dashboard-hero__actions {
+    width: 100%;
+  }
+
+  body[data-page="dashboard"] .stat-card {
+    padding: 18px;
+  }
+
+  body[data-page="dashboard"] .chart-wrap {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  body[data-page="dashboard"] .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="dashboard"] .dashboard-hero {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  body[data-page="dashboard"] .stat-card {
+    padding: 16px;
+  }
+
+  body[data-page="dashboard"] .card__header,
+  body[data-page="dashboard"] .card__body {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body[data-page="dashboard"] .chart-wrap {
+    height: 210px;
+    min-height: 190px;
+  }
+
+  body[data-page="dashboard"] .table-wrap {
+    max-height: 360px;
+    border-radius: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. No-backdrop-filter fallback — keep glass-like surfaces legible
+   -------------------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body[data-page="dashboard"] .card,
+  body[data-page="dashboard"] .stat-card,
+  body[data-page="dashboard"] .glass-card,
+  body[data-page="dashboard"] .dashboard-hero {
+    background-color: rgba(255, 255, 255, 0.94);
+    background-image: none;
+  }
+
+  body[data-page="dashboard"] .topbar {
+    background: rgba(255, 255, 255, 0.97);
+  }
+
+  body[data-page="dashboard"] .table-wrap {
+    background: rgba(255, 255, 255, 0.94);
+  }
+
+  body[data-page="dashboard"] .data-table th {
+    background: #12283D;
+  }
+
+  body[data-page="dashboard"] .data-table tbody tr {
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  body[data-page="dashboard"] .data-table tbody tr:nth-child(even) {
+    background: rgba(239, 244, 250, 0.9);
+  }
+
+  body[data-page="dashboard"] .form-control,
+  body[data-page="dashboard"] .btn--ghost,
+  body[data-page="dashboard"] .topbar .badge--year {
+    background: rgba(255, 255, 255, 0.96);
+  }
+}

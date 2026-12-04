@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMS — Dashboard</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- Chart.js CDN on dashboard only -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* Fallback sizing only. dashboard.css uses normal class selectors,
+       which override these zero-specificity rules when it is present. */
+    :where(.chart-wrap) {
+      position: relative;
+      height: 320px;
+    }
+
+    /* Wider primary chart on large screens; shared CSS collapses the grid below 1025px. */
+    @media (min-width: 1025px) {
+      :where(.charts-grid) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body class="app-layout" data-page="dashboard" data-title="Dashboard" data-breadcrumb="Home / Dashboard">
+  <div id="shell-sidebar"></div>
+  <div class="app-container">
+    <div id="shell-topbar"></div>
+    <main class="main-content" id="mainContent">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="page-header__subtitle">Overview of students, courses and enrolments</p>
+        </div>
+        <div style="font-size: 14px; color: #6b7280;" id="todayDate"></div>
+      </div>
+
+      <!-- GLASS HERO -->
+      <section class="dashboard-hero glass-card" aria-label="Academic overview" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px;">
+        <div>
+          <span class="badge badge--info">2024/2025 Academic Year</span>
+          <h2 style="margin: 10px 0 4px;">Academic Overview</h2>
+          <p class="page-header__subtitle" style="margin: 0;">Welcome back — here is what is happening across the institution today.</p>
+        </div>
+        <span class="badge badge--success" style="display: inline-flex; align-items: center; gap: 6px;">
+          <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor;"></span>
+          Live data
+        </span>
+      </section>
+
+      <!-- KPI STATS -->
+      <section class="stats-grid" aria-label="Key statistics">
+        <div class="stat-card glass-card" style="display: flex; align-items: center; gap: 16px;">
+          <div class="stat-icon" style="display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: rgba(30, 95, 168, 0.12); color: #1E5FA8;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="kpiStudents">—</div>
+            <div class="stat-label">Total Students</div>
+          </div>
+        </div>
+
+        <div class="stat-card glass-card" style="display: flex; align-items: center; gap: 16px;">
+          <div class="stat-icon" style="display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: rgba(109, 74, 166, 0.12); color: #6D4AA6;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="kpiCourses">—</div>
+            <div class="stat-label">Active Courses</div>
+          </div>
+        </div>
+
+        <div class="stat-card glass-card" style="display: flex; align-items: center; gap: 16px;">
+          <div class="stat-icon" style="display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: rgba(46, 125, 50, 0.12); color: #2E7D32;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+              <path d="m9 14 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="kpiEnrolments">—</div>
+            <div class="stat-label">Enrolments</div>
+          </div>
+        </div>
+
+        <div class="stat-card glass-card" style="display: flex; align-items: center; gap: 16px;">
+          <div class="stat-icon" style="display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: rgba(198, 40, 40, 0.12); color: #C62828;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="kpiAtRisk">—</div>
+            <div class="stat-label">Students At Risk</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="charts-grid" aria-label="Enrolment charts">
+        <div class="card glass-card">
+          <div class="card__header" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <h2 class="card__title">Enrolments by Department</h2>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">Number of enrolments per department</p>
+            </div>
+            <select id="chartYear" class="form-control" style="width: auto;" aria-label="Academic year">
+              <option value="2024/2025" selected>2024/2025</option>
+              <option value="2023/2024">2023/2024</option>
+            </select>
+          </div>
+          <div class="card__body">
+            <div class="chart-wrap">
+              <canvas id="enrolmentChart" role="img" aria-label="Bar chart of enrolments by department"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glass-card" style="margin-top: 0;">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Grade Distribution</h2>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">Grades awarded across all courses</p>
+            </div>
+          </div>
+          <div class="card__body">
+            <div class="chart-wrap">
+              <canvas id="gradeChart" role="img" aria-label="Doughnut chart of grade distribution"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECENT ENROLMENTS -->
+      <section class="card glass-card" style="margin-top: 24px;">
+        <div class="card__header" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div>
+            <h2 class="card__title">Recent Enrolments</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #6b7280;">The latest students to enrol in courses</p>
+          </div>
+          <a href="students.html" class="btn btn--ghost btn--sm">View All →</a>
+        </div>
+        <div id="recentTable" style="padding: 8px 20px 20px;" aria-live="polite">
+          <div class="skeleton-loader" style="height: 16px; width: 100%; margin: 16px 0;"></div>
+          <div class="skeleton-loader" style="height: 16px; width: 92%; margin: 16px 0;"></div>
+          <div class="skeleton-loader" style="height: 16px; width: 96%; margin: 16px 0;"></div>
+          <div class="skeleton-loader" style="height: 16px; width: 88%; margin: 16px 0;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/shell.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
